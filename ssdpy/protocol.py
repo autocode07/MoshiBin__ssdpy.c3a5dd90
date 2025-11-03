@@ -60,19 +60,22 @@ def create_notify_payload(host, nt, usn, location=None, al=None, max_age=None):
         Amount of time in seconds that the NOTIFY packet should be cached by
         clients receiving it. In UPnP, this header is required.
     """
-    if max_age is not None and not isinstance(max_age, int):
-        raise ValueError("max_age must by of type: int")
     data = (
         "NOTIFY * HTTP/1.1\r\n"
         "HOST:{}\r\n"
         "NT:{}\r\n"
-        "NTS:ssdp:alive\r\n"
         "USN:{}\r\n"
     ).format(host, nt, usn)
+    
     if location is not None:
         data += "LOCATION:{}\r\n".format(location)
+    
     if al is not None:
         data += "AL:{}\r\n".format(al)
+    
     if max_age is not None:
-        data += "Cache-Control:max-age={}\r\n".format(max_age)
+        data += "CACHE-CONTROL:max-age={}\r\n".format(max_age)
+    
+    data += "\r\n"
+    
     return data.encode("utf-8")
